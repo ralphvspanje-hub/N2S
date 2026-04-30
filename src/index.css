@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  background: #f5ecde;
+  color: #2b1d12;
+  font-family: Georgia, "Times New Roman", serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@layer components {
+  /* tiny utility for the small uppercase taupe label used everywhere */
+  .label-sm {
+    @apply font-sans text-[10px] uppercase tracking-[0.15em] text-taupe;
+  }
+
+  /* meta line in espresso rows */
+  .label-row-meta {
+    @apply font-sans text-[10px] uppercase tracking-[0.10em] text-gold-muted;
+  }
+
+  /* pill button */
+  .pill-btn {
+    @apply font-sans text-[11px] tracking-[0.12em] uppercase rounded-full px-3.5 py-2 cursor-pointer transition-colors duration-150;
+  }
+
+  .pill-btn-outline {
+    @apply pill-btn bg-transparent border border-hairline text-oxblood hover:bg-paper-2;
+  }
+
+  .pill-action {
+    @apply font-sans text-[10px] tracking-[0.12em] uppercase rounded-full px-3 py-1.5 cursor-pointer transition-colors duration-150 border border-espresso-border bg-transparent text-gold hover:bg-espresso-2;
+  }
+
+  .pill-action-primary {
+    @apply pill-action bg-[#3a2418] border-[#5a3a28] text-cream hover:bg-[#4a2e20];
+  }
+
+  .pill-action-danger {
+    @apply pill-action text-[#d97a6c] hover:bg-[#3a2014];
+  }
+}
+
+/* Hide scrollbar on the horizontal accounts strip but keep it scrollable */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
